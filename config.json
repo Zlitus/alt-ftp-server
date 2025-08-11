@@ -1,0 +1,42 @@
+{
+	"port": 2121,
+	"serverIp": "127.0.0.1",
+	"serveDir": "./ftp_files",
+	"tls": {
+		"active": false,
+		"explicit": true,
+		"cert": "./cert.pem",
+		"key": "./key.pem",
+		"minVersion": "TLSv1.2",
+		"cipherSuites": [
+			"TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+			"TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+			"TLS_DHE_RSA_WITH_AES_256_GCM_SHA384",
+			"TLS_DHE_RSA_WITH_AES_128_GCM_SHA256"
+		]
+	},
+	"activeMode": {
+		"forceClientIp": true,
+		"blockedPorts": [20, 22, 25, 80, 110, 143, 443, 465, 587, 993, 995]
+	},
+	"pasv": {
+		"address": null,
+		"port_min": 49152,
+		"port_max": 65534
+	},
+	"users": {
+		"admin": {
+			"pass": "admin123",
+			"perms": "readwrite",
+			"homeDir": "/"
+		},
+		"guest": {
+			"pass": "guest",
+			"perms": "readonly",
+			"homeDir": "/public"
+		}
+	},
+	"maxLineLength": 4096,
+	"idleTimeout": 300000,
+	"dataConnectionTimeout": 10000
+}
